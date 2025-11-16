@@ -1,0 +1,176 @@
+{
+	"info": {
+		"_postman_id": "6ecc2f54-33c7-4751-b55d-1475aaa43449",
+		"name": "TJ",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "9773676"
+	},
+	"item": [
+		{
+			"name": "Get location by id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:7000/vehicles/:vehicle_id/location",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7000",
+					"path": [
+						"vehicles",
+						":vehicle_id",
+						"location"
+					],
+					"variable": [
+						{
+							"key": "vehicle_id",
+							"value": "B1234XYZ"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:7000/vehicles/:vehicle_id/location",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "7000",
+							"path": [
+								"vehicles",
+								":vehicle_id",
+								"location"
+							],
+							"variable": [
+								{
+									"key": "vehicle_id",
+									"value": "B1234XYZ"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sun, 16 Nov 2025 04:47:06 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "98"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"vehicle_id\": \"B1234XYZ\",\n    \"lat\": -6.198267337618173,\n    \"lng\": 106.80541099855009,\n    \"timestamp\": 1763263875\n}"
+				}
+			]
+		},
+		{
+			"name": "Location hystory",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:7000/vehicles/:vehicle_id/history?start=1763200663&end=1763263875",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7000",
+					"path": [
+						"vehicles",
+						":vehicle_id",
+						"history"
+					],
+					"query": [
+						{
+							"key": "start",
+							"value": "1763200663"
+						},
+						{
+							"key": "end",
+							"value": "1763263875"
+						}
+					],
+					"variable": [
+						{
+							"key": "vehicle_id",
+							"value": "B1234XYZ"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:7000/vehicles/:vehicle_id/history?start=1763200663&end=1763263875",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "7000",
+							"path": [
+								"vehicles",
+								":vehicle_id",
+								"history"
+							],
+							"query": [
+								{
+									"key": "start",
+									"value": "1763200663"
+								},
+								{
+									"key": "end",
+									"value": "1763263875"
+								}
+							],
+							"variable": [
+								{
+									"key": "vehicle_id",
+									"value": "B1234XYZ"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sun, 16 Nov 2025 04:46:44 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "3757"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197169658488196,\n        \"lng\": 106.80293101857336,\n        \"timestamp\": 1763200663\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.193953397120204,\n        \"lng\": 106.80940509088045,\n        \"timestamp\": 1763263617\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.1933543994678155,\n        \"lng\": 106.80437714187187,\n        \"timestamp\": 1763263619\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.195753625029288,\n        \"lng\": 106.80686823072867,\n        \"timestamp\": 1763263621\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.199343629807825,\n        \"lng\": 106.80156519254733,\n        \"timestamp\": 1763263623\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.199030304810855,\n        \"lng\": 106.80300911860586,\n        \"timestamp\": 1763263625\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.19484787371498,\n        \"lng\": 106.8081363996099,\n        \"timestamp\": 1763263627\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197857361274177,\n        \"lng\": 106.80380657189299,\n        \"timestamp\": 1763263629\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.1968194182566965,\n        \"lng\": 106.80468889844902,\n        \"timestamp\": 1763263631\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197169658488196,\n        \"lng\": 106.80293101857336,\n        \"timestamp\": 1763263633\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.193209153240798,\n        \"lng\": 106.80218553052592,\n        \"timestamp\": 1763263635\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197968131233527,\n        \"lng\": 106.80360871416856,\n        \"timestamp\": 1763263637\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.19429326723929,\n        \"lng\": 106.80862491437448,\n        \"timestamp\": 1763263639\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197068857554462,\n        \"lng\": 106.80297082563555,\n        \"timestamp\": 1763263641\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.192474269644484,\n        \"lng\": 106.80206582661913,\n        \"timestamp\": 1763263643\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.191346649869985,\n        \"lng\": 106.80696719165746,\n        \"timestamp\": 1763263645\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.1947617969395,\n        \"lng\": 106.80028303083326,\n        \"timestamp\": 1763263647\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.193953397120204,\n        \"lng\": 106.80940509088045,\n        \"timestamp\": 1763263835\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.1933543994678155,\n        \"lng\": 106.80437714187187,\n        \"timestamp\": 1763263837\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.195753625029288,\n        \"lng\": 106.80686823072867,\n        \"timestamp\": 1763263839\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.199343629807825,\n        \"lng\": 106.80156519254733,\n        \"timestamp\": 1763263841\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.199030304810855,\n        \"lng\": 106.80300911860586,\n        \"timestamp\": 1763263843\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.19484787371498,\n        \"lng\": 106.8081363996099,\n        \"timestamp\": 1763263845\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197857361274177,\n        \"lng\": 106.80380657189299,\n        \"timestamp\": 1763263847\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.1968194182566965,\n        \"lng\": 106.80468889844902,\n        \"timestamp\": 1763263849\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197169658488196,\n        \"lng\": 106.80293101857336,\n        \"timestamp\": 1763263851\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.193209153240798,\n        \"lng\": 106.80218553052592,\n        \"timestamp\": 1763263853\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197968131233527,\n        \"lng\": 106.80360871416856,\n        \"timestamp\": 1763263855\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.19429326723929,\n        \"lng\": 106.80862491437448,\n        \"timestamp\": 1763263857\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.197068857554462,\n        \"lng\": 106.80297082563555,\n        \"timestamp\": 1763263859\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.192474269644484,\n        \"lng\": 106.80206582661913,\n        \"timestamp\": 1763263861\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.191346649869985,\n        \"lng\": 106.80696719165746,\n        \"timestamp\": 1763263863\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.1947617969395,\n        \"lng\": 106.80028303083326,\n        \"timestamp\": 1763263865\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.198416717222549,\n        \"lng\": 106.80607253439545,\n        \"timestamp\": 1763263867\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.190247583811394,\n        \"lng\": 106.80079453623374,\n        \"timestamp\": 1763263869\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.194051914023169,\n        \"lng\": 106.80059120651313,\n        \"timestamp\": 1763263871\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.193079754126469,\n        \"lng\": 106.80301522681006,\n        \"timestamp\": 1763263873\n    },\n    {\n        \"vehicle_id\": \"B1234XYZ\",\n        \"lat\": -6.198267337618173,\n        \"lng\": 106.80541099855009,\n        \"timestamp\": 1763263875\n    }\n]"
+				}
+			]
+		}
+	]
+}

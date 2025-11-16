@@ -1,0 +1,65 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tj-vehicle-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DOCKER=1
+    ports:
+      - "${APP_PORT:-7000}:7000"
+    depends_on:
+      - postgres
+      - rabbitmq
+      - mosquitto
+    networks:
+      - tjnet
+
+  postgres:
+    image: postgres:15
+    container_name: tj-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-vehicle_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - tjnet
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: tj-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-admin}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-admin}
+    ports:
+      - "5672:5672"    # AMQP
+      - "15672:15672"  # Management UI
+    networks:
+      - tjnet
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: tj-mosquitto
+    ports:
+      - "1883:1883"      # MQTT
+      - "9001:9001"      # WebSocket (optional)
+    volumes:
+      - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: always
+    networks:
+      - tjnet
+
+networks:
+  tjnet:
+
+volumes:
+  postgres_data:

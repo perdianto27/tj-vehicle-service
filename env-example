@@ -1,0 +1,17 @@
+APP_ENV=development
+APP_PORT=7000
+
+DB_HOST=postgres
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=vehicle_db
+
+# RabbitMQ
+RABBITMQ_USER=admin
+RABBITMQ_PASS=admin
+RABBITMQ_HOST=rabbitmq
+RABBITMQ_PORT=5672
+
+MQTT_BROKER=tcp://mosquitto:1883
+VEHICLE_ID=B1234XYZ
